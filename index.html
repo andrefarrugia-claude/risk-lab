@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Risk Lab — Revision &amp; CPD Studio</title>
+<meta name="description" content="Insurance fundamentals: revision, quiz, games and 50-minute CPD with certificate.">
+<meta name="theme-color" content="#2451E6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Risk Lab">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBmaWxsPSIjMjQ1MUU2IiByeD0iNDUiLz4KPHN2ZyB4PSIyNCIgeT0iMjQiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTQ0IDE0NCI+Cjx0ZXh0IGZvbnQtc2l6ZT0iODgiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iI2ZmZiIgeD0iMjAiIHk9IjEwNCI+UkwvdGV4dD4KPC9zdmc+Cjwvc3ZnPgo=">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F2EB; --card:#FFFFFF; --ink:#15233B; --ink2:#4B5972;
+  --blue:#2451E6; --blue-d:#1B3FB8; --orange:#FF7A1A; --green:#15835A;
+  --red:#C9402C; --line:#DCD6C7; --shadow:rgba(21,35,59,.13);
+  --mono:'IBM Plex Mono',monospace; --disp:'Bricolage Grotesque',sans-serif; --body:'Public Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);min-height:100vh;-webkit-tap-highlight-color:transparent}
+button{font-family:var(--body)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 70px}
+.hz{height:7px;background:repeating-linear-gradient(-45deg,var(--ink) 0 9px,var(--orange) 9px 18px);border-radius:0 0 3px 3px}
+
+/* top bar */
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+.back{border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:8px 13px;
+  font:600 13px var(--body);cursor:pointer;transition:.15s}
+.back:active{transform:scale(.95)}
+.brand{flex:1}
+.brand .k{font:600 10px var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--ink2)}
+.brand .t{font:800 18px var(--disp);line-height:1}
+.xpill{font:600 11px var(--mono);background:var(--ink);color:#fff;border-radius:20px;padding:7px 12px;white-space:nowrap}
+.xpill b{color:var(--orange)}
+
+/* home */
+.hero{padding:14px 0 6px}
+.hero h1{font:800 clamp(34px,9vw,52px) var(--disp);line-height:.98;letter-spacing:-.01em}
+.hero h1 span{color:var(--blue)}
+.hero p{margin-top:8px;color:var(--ink2);font-size:14px;max-width:46ch;line-height:1.5}
+.statrow{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.stat{flex:1;min-width:74px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;box-shadow:0 2px 7px var(--shadow)}
+.stat .n{font:800 20px var(--disp)}
+.stat .l{font:600 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.lvlbar{height:8px;background:var(--line);border-radius:4px;margin:10px 0 2px;overflow:hidden}
+.lvlbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));transition:.4s}
+.lvlmeta{display:flex;justify-content:space-between;font:500 10px var(--mono);color:var(--ink2)}
+.seclbl{font:600 11px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--ink2);
+  margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.seclbl:after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;cursor:pointer;box-shadow:0 4px 14px var(--shadow);transition:.18s;padding:0}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px var(--shadow);border-color:var(--ink)}
+.tile .in{padding:13px 14px 14px}
+.tile .eb{font:600 9px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.tile h3{font:800 19px var(--disp);margin:4px 0 4px;line-height:1.05}
+.tile .d{font-size:12px;color:var(--ink2);line-height:1.45}
+.tile .m{font:500 10px var(--mono);color:var(--ink2);margin-top:9px}
+.tile.wide{grid-column:1/-1}
+.tile.cpd .eb{color:var(--orange)}
+.tile.cpd h3{font-size:23px}
+.tile.locked{opacity:.55;cursor:not-allowed}
+.tile.locked:hover{transform:none;border-color:var(--line)}
+.lock{position:absolute;top:14px;right:12px;font:600 9px var(--mono);letter-spacing:.12em;
+  border:1.5px solid var(--ink2);color:var(--ink2);border-radius:6px;padding:3px 7px;text-transform:uppercase}
+.resume{position:absolute;top:14px;right:12px;font:600 9px var(--mono);letter-spacing:.12em;
+  background:var(--green);color:#fff;border-radius:6px;padding:4px 8px;text-transform:uppercase}
+
+/* generic panel / card */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 26px var(--shadow);
+  padding:24px 22px;position:relative;overflow:hidden;margin-bottom:14px}
+.tag{font:600 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.h2{font:800 25px var(--disp);margin:8px 0 6px;line-height:1.05}
+.bd{font-size:14.5px;line-height:1.55;color:#2b3850}
+.bd ul{list-style:none;margin-top:8px}
+.bd li{padding:8px 0 8px 24px;position:relative;border-bottom:1px dashed var(--line)}
+.bd li:before{content:"▮";position:absolute;left:2px;top:9px;color:var(--orange);font-size:11px}
+.note{margin-top:12px;font-size:12.5px;color:var(--green);font-style:italic;line-height:1.5;
+  border-left:3px solid var(--green);padding-left:10px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cbox{border:2px solid var(--ink);border-radius:12px;padding:11px 12px}
+.cbox.b{border-color:var(--blue)} .cbox.o{border-color:var(--orange)}
+.cbox h4{font:800 14px var(--disp);margin-bottom:4px}
+.cbox.b h4{color:var(--blue)} .cbox.o h4{color:var(--orange)}
+.cbox p{font-size:12px;color:var(--ink2);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{font:600 11px var(--mono);border:1.5px solid var(--ink);border-radius:20px;padding:6px 11px}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;font:600 12px var(--mono)}
+.fstep{border:2px solid var(--blue);color:var(--blue);border-radius:10px;padding:8px 11px;background:#fff}
+.farr{color:var(--orange);font-size:16px}
+
+/* options */
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font-size:13.5px;line-height:1.4;padding:12px 13px;border:1.5px solid var(--line);
+  background:#fff;border-radius:12px;cursor:pointer;transition:.15s;display:flex;gap:10px;align-items:flex-start}
+.opt:hover{border-color:var(--blue)}
+.opt .let{font:600 12px var(--mono);color:var(--blue);margin-top:1px}
+.opt.right{background:#E8F3EC;border-color:var(--green);color:var(--green)}
+.opt.wrong{background:#F8E7E2;border-color:var(--red);color:var(--red)}
+.opt.right .let{color:var(--green)} .opt.wrong .let{color:var(--red)}
+.explain{margin-top:12px;font-size:13px;background:#F1EEE3;border-left:3px solid var(--orange);
+  padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.5;display:none}
+
+/* nav + buttons */
+.nav{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;font:700 14px var(--body);padding:14px;border-radius:13px;border:2px solid var(--ink);
+  cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:transparent;color:var(--ink)}
+.solid{background:var(--ink);color:#fff}
+.solid.blue{background:var(--blue);border-color:var(--blue)}
+.solid.orange{background:var(--orange);border-color:var(--orange)}
+.knew{display:flex;gap:8px;margin-top:10px}
+.knew .btn{font-size:12.5px;padding:12px}
+.b-good{background:#E8F3EC;border-color:var(--green);color:var(--green)}
+.b-bad{background:#F8E7E2;border-color:var(--red);color:var(--red)}
+
+.progress{height:7px;background:var(--line);border-radius:4px;margin:14px 0 5px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));transition:.3s}
+.meta{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--ink2)}
+
+/* stamp */
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-14deg);opacity:0}60%{transform:scale(.92) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.stamp{position:absolute;top:16px;right:14px;font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  border:3px solid var(--green);color:var(--green);border-radius:8px;padding:6px 12px;
+  transform:rotate(-8deg);animation:stampIn .4s cubic-bezier(.2,1.4,.3,1);background:rgba(255,255,255,.85);pointer-events:none;z-index:3}
+.stamp.red{border-color:var(--red);color:var(--red)}
+.stamp.blue{border-color:var(--blue);color:var(--blue)}
+
+/* big timer (blitz / sorter) */
+.bigtimer{font:600 26px var(--mono);text-align:center;margin:6px 0;color:var(--red)}
+
+/* sorter */
+.sccard{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sccard .sc{font:800 clamp(22px,6vw,30px) var(--disp);line-height:1.1;padding:0 8px}
+.sccard .cq{font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px}
+.sorbtns{display:flex;gap:10px;margin-top:10px}
+.sorbtns .btn{padding:20px 8px;font:800 16px var(--disp);border-width:3px}
+.sorbtns .L{border-color:var(--blue);color:var(--blue);background:#fff}
+.sorbtns .R{border-color:var(--orange);color:var(--orange);background:#fff}
+.combo{font:600 12px var(--mono);text-align:center;color:var(--orange);height:16px;margin-top:6px}
+.flash-g{animation:fg .35s} .flash-r{animation:fr .35s}
+@keyframes fg{0%{box-shadow:0 0 0 4px var(--green) inset}100%{box-shadow:none}}
+@keyframes fr{0%{box-shadow:0 0 0 4px var(--red) inset}100%{box-shadow:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+
+/* matrix */
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.mq{border:2px solid var(--line);border-radius:12px;padding:13px 11px;cursor:pointer;background:#fff;text-align:left;transition:.15s}
+.mq:hover{border-color:var(--blue)}
+.mq h5{font:800 15px var(--disp)} .mq p{font-size:11px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.mq.ok{border-color:var(--green);background:#E8F3EC}
+.mq.no{border-color:var(--red);background:#F8E7E2}
+.axes{font:500 10px var(--mono);color:var(--ink2);display:flex;justify-content:space-between;margin-top:8px}
+
+/* triangle */
+.tri{margin:16px auto 4px;display:block;max-width:330px;width:100%}
+.tlayer{cursor:pointer}
+.tlayer polygon{fill:#fff;stroke:var(--ink);stroke-width:2.5;transition:.25s}
+.tlayer:hover polygon{fill:#EEF2FF}
+.tlayer.rev polygon{fill:var(--blue);stroke:var(--blue)}
+.tlayer.rev.mid polygon{fill:var(--orange);stroke:var(--orange)}
+.tlayer.rev.base polygon{fill:var(--green);stroke:var(--green)}
+.tlayer text{font:800 13px var(--disp);fill:var(--ink);text-anchor:middle;pointer-events:none}
+.tlayer.rev text{fill:#fff}
+
+/* CPD chrome */
+.cpdhead{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.ring{position:relative;width:62px;height:62px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .tv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .tv b{font:600 12px var(--mono)} .ring .tv s{font:600 7.5px var(--mono);color:var(--ink2);text-decoration:none;letter-spacing:.1em}
+.segchips{display:flex;gap:5px;flex:1;flex-wrap:wrap}
+.segchip{font:600 9px var(--mono);border:1.5px solid var(--line);border-radius:6px;padding:4px 7px;color:var(--ink2)}
+.segchip.on{border-color:var(--blue);color:var(--blue);background:#EEF2FF}
+.segchip.done{border-color:var(--green);color:var(--green);background:#E8F3EC}
+.pausebtn{border:2px solid var(--ink);background:#fff;border-radius:9px;font:600 10px var(--mono);
+  padding:7px 9px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em}
+.obj{margin-top:12px}
+.obj li{font-size:13.5px}
+.namein{width:100%;margin-top:12px;padding:13px;border:2px solid var(--ink);border-radius:12px;
+  font:600 15px var(--body);background:#fff}
+.namein:focus{outline:3px solid var(--blue);outline-offset:1px}
+
+/* result + cert */
+.result{text-align:center;padding:28px 18px}
+.result .big{font:800 56px var(--disp);color:var(--blue)}
+.result .big small{font-size:22px;color:var(--ink2)}
+.result .msg{font-size:14px;color:var(--ink2);margin:10px 0 16px;line-height:1.55}
+.badge{display:inline-block;background:var(--ink);color:#fff;font:600 10.5px var(--mono);
+  padding:6px 12px;border-radius:20px;margin:3px}
+.badge.g{background:var(--green)} .badge.o{background:var(--orange)}
+.cert{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:0;overflow:hidden;
+  box-shadow:0 14px 30px var(--shadow);margin-bottom:14px}
+.cert .cin{padding:30px 26px;text-align:center;position:relative}
+.cert .ck{font:600 10px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--ink2)}
+.cert h2{font:800 clamp(26px,6vw,34px) var(--disp);margin:8px 0 2px}
+.cert .who{font:800 clamp(22px,5.5vw,28px) var(--disp);color:var(--blue);margin:16px 0 4px;
+  border-bottom:2px solid var(--line);display:inline-block;padding:0 18px 6px}
+.cert .crs{font-size:14px;color:var(--ink2);line-height:1.6;max-width:46ch;margin:10px auto 0}
+.cert .crow{display:flex;justify-content:center;gap:26px;margin-top:18px;flex-wrap:wrap}
+.cert .ci b{font:800 16px var(--disp);display:block}
+.cert .ci span{font:600 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.cert .sig{margin-top:22px;font:600 11px var(--mono);color:var(--ink2)}
+.cert .sig b{display:block;font:800 16px var(--disp);color:var(--ink);margin-bottom:2px}
+.cstamp{position:absolute;top:20px;right:18px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  border:3px solid var(--green);color:var(--green);border-radius:8px;padding:7px 11px;transform:rotate(8deg)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:30px;font:600 13px var(--body);
+  transition:.35s;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;font:500 10.5px var(--mono);color:var(--ink2);margin-top:26px}
+.hide{display:none!important}
+
+@media (max-width:430px){.compare{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .wrap{max-width:100%;padding:0}
+  .cert{box-shadow:none;border-width:2px;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar no-print">
+    <button class="back hide" id="backBtn">‹ Menu</button>
+    <div class="brand">
+      <div class="k">Dr Andre Farrugia · Insurance Education</div>
+      <div class="t">The Risk Lab</div>
+    </div>
+    <div class="xpill" id="xpill"><b>0</b> XP · Trainee</div>
+  </div>
+  <div id="app"></div>
+  <footer class="no-print">Foundation in Insurance · progress saved on this device · prototype v1</footer>
+</div>
+<div class="toast no-print" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const CARDS=[
+ {t:"01 · Foundations",ti:"The Nature of Risk",
+  f:"Risk exists wherever the future cannot be known with certainty — it rests on three inseparable conditions.",
+  p:"Define the three pillars that together make up the nature of risk.",
+  a:["Doubt over the cause and its effect","Uncertainty of the future and its outcome","Unpredictability of a loss or negative result"],
+  n:"If an outcome were certain it could not be insured — insurance exists to manage the unknown.",
+  q:"Which three conditions together define the nature of risk?",
+  o:["Doubt of cause & effect, uncertainty of outcome, unpredictability of loss","Premium, claim and policy","Peril, hazard and loss","Frequency, severity and fortuity"],c:0,
+  e:"Risk rests on doubt of cause/effect, uncertain outcomes and unpredictable loss."},
+ {t:"02 · Foundations",ti:"Risk vs Chance",
+  f:"Risk and chance both describe uncertainty — the difference lies in the direction of the expected result.",
+  p:"Contrast the two terms — same uncertainty, opposite expectations.",
+  a:["Risk denotes an unfortunate circumstance — the possibility of an adverse outcome","Chance implies the possibility of a favourable outcome"],
+  n:"Insurers deal in risk, not chance.",
+  q:"How does 'chance' differ from 'risk'?",
+  o:["Chance implies a favourable outcome; risk implies an unfortunate one","They mean exactly the same thing","Chance is insurable, risk is not","Risk applies only to property"],c:0,
+  e:"Both describe uncertainty; only the direction of the expected result differs."},
+ {t:"03 · Foundations",ti:"Uncertainty",
+  f:"Uncertainty is the defining quality that makes a risk insurable, and it has three features.",
+  p:"List the three features of true, insurable uncertainty.",
+  a:["It may or may not be recognised by the parties","It is fortuitous — accidental, not deliberate","It is beyond the control of the insured"],
+  n:"A loss that is intended or controllable is not fortuitous and therefore not insurable.",
+  q:"Which is a feature of true (insurable) uncertainty?",
+  o:["It is fortuitous and beyond the insured's control","It is deliberately caused by the insured","It always results in a gain","It is fully predictable"],c:0,
+  e:"Insurable uncertainty must be accidental and outside the insured's control."},
+ {t:"04 · Classification",ti:"The Three Axes of Risk",
+  f:"Every risk is classified on three independent scales, each a paired opposite.",
+  p:"Name the three independent pairs by which every risk is classified.",
+  a:["Financial / Non-financial — can the outcome be measured in money?","Pure / Speculative — loss only, or loss-or-gain?","Fundamental / Particular — widespread, or individual?"],
+  n:"Insurers favour risks that are financial, pure and particular.",
+  q:"Which set lists the three classification pairs of risk?",
+  o:["Financial/Non-financial, Pure/Speculative, Fundamental/Particular","Fire/Marine, Life/Non-life, Personal/Commercial","Peril/Hazard, Direct/Indirect, Moral/Physical","Frequency/Severity, High/Low, Major/Minor"],c:0,
+  e:"Every risk sits on three scales: financial, pure/speculative and fundamental/particular."},
+ {t:"05 · Classification",ti:"Pure vs Speculative",
+  f:"Pure and speculative risk differ by whether a gain is possible — and only one can be insured.",
+  p:"Only one of these is insurable — distinguish them.",
+  a:["Pure risk — outcome is either a loss or, at best, the status quo. Never a gain","Speculative risk — may cause loss but also carries a genuine chance of gain"],
+  n:"Only pure risk is insurable; speculative risk is undertaken in hope of profit and excluded.",
+  q:"Which type of risk is insurable?",
+  o:["Pure risk — loss or status quo only","Speculative risk — loss or gain","Both equally","Neither"],c:0,
+  e:"Speculative risk is deliberately taken for profit, so insurers exclude it."},
+ {t:"06 · Classification",ti:"Fundamental vs Particular",
+  f:"The scale of a risk's impact decides who carries it — society at large, or a single individual.",
+  p:"Distinguish these two by their scale of impact.",
+  a:["Fundamental risk — widespread in cause and effect, affecting whole communities","Particular risk — personal and individual in both its cause and effect"],
+  n:"Insurers prefer particular risks; fundamental risks often need state or pooled solutions.",
+  q:"A widespread risk affecting whole communities is best described as:",
+  o:["Fundamental","Particular","Speculative","Financial"],c:0,
+  e:"Fundamental risks (war, famine, pandemic) are too large to pool privately."},
+ {t:"07 · Cause of Loss",ti:"Peril vs Hazard",
+  f:"A peril is what causes a loss; a hazard is what makes that loss more likely or more severe.",
+  p:"Define each term — what causes a loss, and what makes it worse.",
+  a:["Peril — the prime cause of a loss (fire, flood, theft)","Hazard — a factor influencing the outcome or likelihood of that peril","Physical hazard — physical characteristics (worn tyres)","Moral hazard — human behaviour and attitude (carelessness)"],
+  n:"Peril is the prime cause; hazard influences the outcome = loss.",
+  q:"What is the difference between a peril and a hazard?",
+  o:["A peril is the prime cause of loss; a hazard influences its outcome","A hazard causes loss; a peril prevents it","They are identical terms","A peril is always human behaviour"],c:0,
+  e:"The peril triggers the loss; the hazard makes it more likely or more severe."},
+ {t:"08 · Measuring Risk",ti:"Frequency × Severity",
+  f:"Risk is measured on two axes — how often a loss occurs, and how large it is when it does.",
+  p:"Which quadrant of the frequency/severity matrix is the classic insurable one?",
+  a:["LFHS — low frequency, high severity is the classic insurable profile","HFHS is generally uninsurable","HFLS and LFLS are better retained or budgeted"],
+  n:"Components of risk: fortuity, level of risk, frequency and severity.",
+  q:"Which frequency/severity profile is the classic insurable one?",
+  o:["Low frequency, high severity (LFHS)","High frequency, high severity (HFHS)","High frequency, low severity (HFLS)","Low frequency, low severity (LFLS)"],c:0,
+  e:"Rare but costly losses (LFHS) suit risk transfer; frequent ones are retained."},
+ {t:"09 · Insurability",ti:"Elements of an Insurable Risk",
+  f:"A risk is insurable only if it satisfies six conditions together.",
+  p:"Recall all six conditions an insurable risk must satisfy.",
+  a:["Pure, particular and financial in nature","A fortuitous occurrence","Supported by insurable interest","One of a homogeneous exposure of similar risks"],
+  n:"It must not be speculative, fundamental, non-financial or against public policy.",
+  q:"Which is NOT required for a risk to be insurable?",
+  o:["It must be speculative","It must be a pure risk","It needs insurable interest","It needs homogeneous exposure"],c:0,
+  e:"Speculative risk is the opposite of insurable — pure risk is required."},
+ {t:"10 · Insurability",ti:"Insurable Interest",
+  f:"Insurable interest is the legal financial link between the insured and the subject matter — no interest, no valid contract.",
+  p:"State the definition — no interest, no valid contract.",
+  a:["A legally recognised financial relationship between the insured and the subject matter","The insured must benefit from its safety and lose from its damage","It distinguishes insurance from a wager and is essential to a valid contract"],
+  n:"Without insurable interest the policy is void — there is nothing legitimate to protect.",
+  q:"Insurable interest is best defined as:",
+  o:["A legally recognised financial relationship between insured and subject matter","A discount applied to the premium","The total sum insured","The insurer's profit margin"],c:0,
+  e:"It is the legal financial link that makes the contract valid, not a wager."},
+ {t:"11 · Insurability",ti:"Homogeneous Exposure",
+  f:"Many similar risks must exist so that losses can be forecast statistically and priced fairly.",
+  p:"Why does a large number of similar risks matter?",
+  a:["The expected loss can be forecast statistically","Underwriters can charge a commensurate premium fairly reflecting the risk"],
+  n:"Statistics rely on the law of large numbers — more similar exposures, more reliable prediction.",
+  q:"Why do insurers need a large number of similar risks?",
+  o:["To forecast expected losses and set a commensurate premium","To reduce their office costs","To avoid paying any claims","To satisfy advertising rules"],c:0,
+  e:"Many similar risks enable statistical forecasting and fair pricing."},
+ {t:"12 · Loss Control",ti:"The Heinrich Triangle",
+  f:"For every serious accident, many minor incidents and near-misses go unheeded as early warnings.",
+  p:"State the ratio the Heinrich industrial study found.",
+  a:["For every 1 major accident there were around 300 non-injury incidents","Minor incidents are early warnings of a major loss to come","Acting on near-misses is the basis of proactive loss control"],
+  n:"Reducing small incidents cuts the chance of the rare catastrophic one.",
+  q:"What ratio did the Heinrich study find?",
+  o:["1 major accident for every ~300 non-injury incidents","1 claim for every 10 policies","300 insurers for every 1 reinsurer","1 premium for every 5 claims"],c:0,
+  e:"The 1:300 ratio shows near-misses warn of a coming major loss."},
+ {t:"13 · Cost of Loss",ti:"Direct vs Indirect Cost",
+  f:"The visible cost of a loss is only the tip of the iceberg — hidden indirect costs lie beneath.",
+  p:"Give examples of each — the visible loss is only the tip of the iceberg.",
+  a:["Direct cost — death, injury, physical damage or legal liability","Indirect cost — business interruption, management time, rehabilitation, litigation, lost market share"],
+  n:"Hidden costs (higher premiums, lost image, recall, retraining) often exceed the direct loss.",
+  q:"Which is an INDIRECT cost of a loss?",
+  o:["Business interruption and loss of market share","Physical damage to a building","Death or injury","Direct legal liability"],c:0,
+  e:"Indirect costs are the hidden consequences beyond the obvious damage."},
+ {t:"14 · Risk Management",ti:"What Is Risk Management?",
+  f:"Risk management is a disciplined three-stage process protecting an enterprise's assets and earnings.",
+  p:"Recite the definition — a disciplined three-stage process.",
+  a:["Identify — find the exposures","Analyse — assess frequency and severity using a risk matrix","Control — treat them cost-effectively"],
+  n:"A risk matrix plots likelihood against impact to prioritise action.",
+  q:"Risk management is the identification, analysis and economic control of risks that threaten:",
+  o:["The assets or earning capacity of an enterprise","Only government bodies","The reinsurance market","Premium income alone"],c:0,
+  e:"It protects the assets and earning capacity of an enterprise."},
+ {t:"15 · How Insurance Works",ti:"Functions of Insurance",
+  f:"Insurance turns uncertainty into certainty through a core trio of mechanisms.",
+  p:"Explain the core trio that turns uncertainty into certainty.",
+  a:["Risk transfer — financial consequences pass to the insurer","Common pool — contributions of the many pay the losses of the few","Equitable premium — fair, reasonable and adequate to fund claims"],
+  n:"Benefits: peace of mind, loss control, social benefits, investment of funds, invisible earnings.",
+  q:"'Contributions of the many pay the losses of the few' describes:",
+  o:["The common pool","An equitable premium","Reinsurance","Insurable interest"],c:0,
+  e:"The common pool is the mechanism where the many fund the losses of the few."}
+];
+
+const SORT_PAIRS=[
+ {name:"Pure vs Speculative",L:"PURE",R:"SPECULATIVE",hint:"Loss-only goes left · loss-or-gain goes right",items:[
+   ["A house fire","L"],["Buying shares","R"],["Theft of stock","L"],["Launching a new product","R"],
+   ["A car crash","L"],["A casino bet","R"],["A workplace injury","L"],["Currency trading","R"],
+   ["Storm damage to a roof","L"],["Backing a start-up","R"]]},
+ {name:"Peril vs Hazard",L:"PERIL",R:"HAZARD",hint:"Prime cause goes left · influencing factor goes right",items:[
+   ["Fire","L"],["Worn tyres","R"],["Flood","L"],["Smoking in bed","R"],
+   ["Theft","L"],["Unguarded machinery","R"],["Storm","L"],["A careless attitude","R"],
+   ["Lightning strike","L"],["Poor housekeeping","R"]]},
+ {name:"Fundamental vs Particular",L:"FUNDAMENTAL",R:"PARTICULAR",hint:"Whole communities left · one person or firm right",items:[
+   ["A pandemic","L"],["A single house fire","R"],["War","L"],["Your car is stolen","R"],
+   ["An earthquake","L"],["An office burglary","R"],["Famine","L"],["A slip at work","R"],
+   ["A nationwide flood","L"],["One factory machine fails","R"]]},
+ {name:"Direct vs Indirect cost",L:"DIRECT",R:"INDIRECT",hint:"The visible loss left · the hidden consequences right",items:[
+   ["Building damage","L"],["Lost market share","R"],["Injury to staff","L"],["Retraining costs","R"],
+   ["Legal liability","L"],["Business interruption","R"],["A wrecked vehicle","L"],["Damaged reputation","R"]]}
+];
+
+/* ---- CPD session content (Session 01, ~50 min) ---- */
+const SEGS=[
+ {title:"Foundations of Risk",mins:6,slides:[
+  {k:"t",h:"Foundations of Risk",sub:"What risk actually is — and why insurance exists at all."},
+  {k:"c",tag:"Foundations",h:"Risk lives in the unknown",
+   body:"<p>Risk is built on three inseparable conditions:</p><ul><li>Doubt over the cause and its effect</li><li>Uncertainty of the future and its outcome</li><li>Unpredictability of a loss or negative result</li></ul>",
+   note:"If an outcome were certain, it could not be insured — insurance exists to manage the unknown."},
+  {k:"c",tag:"Foundations",h:"Risk vs Chance",
+   body:"<p>Both describe uncertainty. The difference is the <b>direction</b> of the expected result.</p><div class='compare'><div class='cbox b'><h4>RISK</h4><p>An unfortunate circumstance — the possibility of an adverse outcome.</p></div><div class='cbox o'><h4>CHANCE</h4><p>The possibility of a favourable outcome.</p></div></div>",
+   note:"Insurers deal in risk, not chance."},
+  {k:"c",tag:"Foundations",h:"True (insurable) uncertainty",
+   body:"<p>Insurable uncertainty has three features:</p><div class='chips'><span class='chip'>May / may not be recognised</span><span class='chip'>Fortuitous — accidental</span><span class='chip'>Beyond the insured's control</span></div>",
+   note:"A loss that is intended or controllable is not fortuitous — and therefore not insurable."},
+  {k:"q",i:0}
+ ]},
+ {title:"Classifying Risk",mins:7,slides:[
+  {k:"t",h:"Classifying Risk",sub:"Three independent axes decide whether an insurer will even look at a risk."},
+  {k:"c",tag:"Classification",h:"The three axes",
+   body:"<ul><li><b>Financial / Non-financial</b> — can the outcome be measured in money?</li><li><b>Pure / Speculative</b> — loss only, or loss-or-gain?</li><li><b>Fundamental / Particular</b> — widespread, or individual?</li></ul>",
+   note:"Insurers favour risks that are financial, pure and particular."},
+  {k:"c",tag:"Classification",h:"Pure vs Speculative",
+   body:"<div class='compare'><div class='cbox b'><h4>PURE</h4><p>Loss or, at best, the status quo. Never a gain. Fire, theft, injury.</p></div><div class='cbox o'><h4>SPECULATIVE</h4><p>Loss possible — but so is gain. Investment, gambling, trade.</p></div></div>",
+   note:"Only pure risk is insurable; speculative risk is deliberately undertaken in hope of profit."},
+  {k:"c",tag:"Classification",h:"Fundamental vs Particular",
+   body:"<div class='compare'><div class='cbox b'><h4>FUNDAMENTAL</h4><p>Widespread in cause and effect — war, famine, pandemic, earthquake.</p></div><div class='cbox o'><h4>PARTICULAR</h4><p>Personal and individual — a single car crash or house fire.</p></div></div>",
+   note:"Fundamental risks are usually too large to pool privately and may need state solutions."},
+  {k:"sort",pair:0,n:4},
+  {k:"q",i:5}
+ ]},
+ {title:"Peril, Hazard & Measurement",mins:7,slides:[
+  {k:"t",h:"Peril, Hazard & Measurement",sub:"What causes the loss, what makes it worse — and how underwriters size it up."},
+  {k:"c",tag:"Cause of loss",h:"Peril + Hazard = Loss",
+   body:"<div class='flow'><span class='fstep'>PERIL<br><small>prime cause</small></span><span class='farr'>+</span><span class='fstep'>HAZARD<br><small>influences outcome</small></span><span class='farr'>→</span><span class='fstep'>LOSS</span></div><div class='chips'><span class='chip'>Physical hazard — worn tyres, unguarded machinery</span><span class='chip'>Moral hazard — carelessness, dishonesty</span></div>",
+   note:"The peril triggers the loss; the hazard makes it more likely or more severe."},
+  {k:"matrix"},
+  {k:"q",i:6}
+ ]},
+ {title:"What Makes a Risk Insurable",mins:8,slides:[
+  {k:"t",h:"What Makes a Risk Insurable",sub:"Six conditions, no exceptions — the underwriter's checklist."},
+  {k:"c",tag:"Insurability",h:"The six elements",
+   body:"<div class='chips'><span class='chip'>Pure</span><span class='chip'>Particular</span><span class='chip'>Financial</span><span class='chip'>Fortuitous</span><span class='chip'>Insurable interest</span><span class='chip'>Homogeneous exposure</span></div>",
+   note:"It must not be speculative, fundamental, non-financial — or against public policy."},
+  {k:"c",tag:"Insurability",h:"Insurable interest",
+   body:"<p>The <b>legally recognised financial relationship</b> between the insured and the subject matter.</p><ul><li>The insured must benefit from its safety and lose from its damage</li><li>It distinguishes insurance from a wager</li><li>Without it, the policy is void</li></ul>",
+   note:"No interest, no valid contract — there is nothing legitimate to protect."},
+  {k:"c",tag:"Insurability",h:"Homogeneous exposure",
+   body:"<div class='flow'><span class='fstep'>Many similar risks</span><span class='farr'>→</span><span class='fstep'>Statistical forecasting</span><span class='farr'>→</span><span class='fstep'>Commensurate premium</span></div>",
+   note:"The law of large numbers: the more similar the exposures, the more reliable the prediction."},
+  {k:"q",i:8}
+ ]},
+ {title:"Loss Control & the True Cost",mins:6,slides:[
+  {k:"t",h:"Loss Control & the True Cost",sub:"Why near-misses matter — and why the visible loss is only the tip of the iceberg."},
+  {k:"tri"},
+  {k:"c",tag:"Cost of loss",h:"Direct vs Indirect cost",
+   body:"<div class='compare'><div class='cbox b'><h4>DIRECT</h4><p>Death, injury, physical damage, legal liability — the obvious cost.</p></div><div class='cbox o'><h4>INDIRECT</h4><p>Business interruption, lost market share, retraining, litigation, management time.</p></div></div>",
+   note:"Hidden costs — higher premiums, lost image, recall, sick leave — often exceed the direct loss."},
+  {k:"q",i:12}
+ ]},
+ {title:"Risk Management & How Insurance Works",mins:6,slides:[
+  {k:"t",h:"Risk Management & How Insurance Works",sub:"From identifying exposures to the mechanism that turns uncertainty into certainty."},
+  {k:"c",tag:"Risk management",h:"A disciplined three-stage process",
+   body:"<div class='flow'><span class='fstep'>1 · Identify<br><small>find exposures</small></span><span class='farr'>→</span><span class='fstep'>2 · Analyse<br><small>frequency × severity</small></span><span class='farr'>→</span><span class='fstep'>3 · Control<br><small>treat cost-effectively</small></span></div>",
+   note:"Risk management protects the assets and earning capacity of an enterprise; a risk matrix plots likelihood against impact."},
+  {k:"c",tag:"How insurance works",h:"The core trio",
+   body:"<ul><li><b>Risk transfer</b> — financial consequences pass to the insurer; uncertainty becomes certainty</li><li><b>Common pool</b> — contributions of the many pay the losses of the few</li><li><b>Equitable premium</b> — fair, reasonable and adequate to fund claims</li></ul><div class='chips'><span class='chip'>Peace of mind</span><span class='chip'>Loss control</span><span class='chip'>Social benefits</span><span class='chip'>Investment of funds</span><span class='chip'>Invisible earnings</span></div>"},
+  {k:"q",i:14}
+ ]}
+];
+
+const RANKS=["Trainee","Risk Clerk","Underwriter","Senior Underwriter","Risk Manager","Chief Risk Officer","Risk Guru"];
+
+/* ================= STATE ================= */
+const LS="riskLabCPD1";
+let S={xp:0,best:0,mastered:[],sorterBest:0,name:"",cpdDone:false,cpdScore:0};
+try{const x=JSON.parse(localStorage.getItem(LS));if(x)S=Object.assign(S,x);}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function addXP(n){S.xp+=n;save();paintXP();}
+function level(){return Math.min(Math.floor(S.xp/150),RANKS.length-1);}
+function paintXP(){const l=level();document.getElementById("xpill").innerHTML="<b>"+S.xp+"</b> XP · "+RANKS[l];}
+
+let view="home", idx=0, flipped=false;
+let qz=null, sr=null, cpd=null;
+
+const $=s=>document.querySelector(s), app=document.getElementById("app");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1700);}
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(p=>p[1]);}
+function stamp(host,txt,cls){const s=document.createElement("span");s.className="stamp "+(cls||"");s.textContent=txt;host.appendChild(s);setTimeout(()=>s.remove(),1100);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* ================= ROUTER ================= */
+function go(v){
+  if(qz&&qz.t){clearInterval(qz.t);qz.t=null;}
+  if(sr&&sr.t){clearInterval(sr.t);sr.t=null;}
+  view=v;
+  $("#backBtn").classList.toggle("hide",v==="home");
+  window.scrollTo({top:0});
+  render();
+}
+document.getElementById("backBtn").onclick=()=>{
+  if(view==="cpd"&&cpd&&cpd.phase!=="done")toast("Session paused — resume from the menu");
+  go("home");
+};
+function render(){
+  if(view==="home")renderHome();
+  else if(view==="study")renderStudy();
+  else if(view==="quiz")renderQuiz();
+  else if(view==="sorter")renderSorter();
+  else if(view==="cpd")renderCPD();
+}
+
+/* ================= HOME ================= */
+function renderHome(){
+  const l=level(),next=(l+1)*150,pct=l>=RANKS.length-1?100:Math.round((S.xp-l*150)/150*100);
+  app.innerHTML=`
+  <div class="hero">
+    <h1>Revise fast.<br>Earn your <span>CPD</span>.</h1>
+    <p>Flip, quiz and sort your way through the fundamentals of risk and insurance — then sit a structured 50-minute CPD session and walk away with a certificate.</p>
+  </div>
+  <div class="statrow">
+    <div class="stat"><div class="n">${S.xp}</div><div class="l">XP</div></div>
+    <div class="stat"><div class="n">${S.mastered.length}/15</div><div class="l">Mastered</div></div>
+    <div class="stat"><div class="n">${S.best}</div><div class="l">Best streak</div></div>
+    <div class="stat"><div class="n">${S.cpdDone?"✓":"—"}</div><div class="l">CPD 01</div></div>
+  </div>
+  <div class="lvlbar"><i style="width:${pct}%"></i></div>
+  <div class="lvlmeta"><span>RANK · ${RANKS[l]}</span><span>${l>=RANKS.length-1?"MAX RANK":next-S.xp+" XP TO "+RANKS[l+1].toUpperCase()}</span></div>
+
+  <div class="seclbl">Quick revision</div>
+  <div class="grid">
+    <button class="tile" data-go="study"><div class="hz"></div><div class="in">
+      <div class="eb">Study</div><h3>Flashcards</h3>
+      <div class="d">Flip through all 15 concepts and mark what you have mastered.</div>
+      <div class="m">15 CARDS · ~8 MIN</div></div></button>
+    <button class="tile" data-go="quizN"><div class="hz"></div><div class="in">
+      <div class="eb">Test</div><h3>Quiz</h3>
+      <div class="d">Full MCQ round with instant feedback and explanations.</div>
+      <div class="m">15 QUESTIONS · ~10 MIN</div></div></button>
+    <button class="tile" data-go="quizB"><div class="hz"></div><div class="in">
+      <div class="eb">Speed</div><h3>60s Blitz</h3>
+      <div class="d">How many can you clear before the clock runs out?</div>
+      <div class="m">60 SECONDS · STREAKS</div></div></button>
+    <button class="tile" data-go="sorter"><div class="hz"></div><div class="in">
+      <div class="eb">Arcade</div><h3>Risk Sorter</h3>
+      <div class="d">Rapid-fire scenarios — sort them left or right before time runs out.</div>
+      <div class="m">45 SECONDS · COMBOS</div></div></button>
+  </div>
+
+  <div class="seclbl">CPD Studio</div>
+  <div class="grid">
+    <button class="tile wide cpd" data-go="cpd"><div class="hz"></div><div class="in">
+      ${cpd&&cpd.phase!=="done"?'<span class="resume">Resume</span>':(S.cpdDone?'<span class="resume">Completed ✓</span>':"")}
+      <div class="eb">Session 01 · Structured CPD · 50 min</div>
+      <h3>Foundation in Insurance — Risk &amp; Insurance Fundamentals</h3>
+      <div class="d">Six guided segments, interactive knowledge checks, a 10-question assessment and a printable CPD certificate.</div>
+      <div class="m">6 SEGMENTS · 10-Q ASSESSMENT · CERTIFICATE</div></div></button>
+    <button class="tile locked" disabled><div class="hz"></div><div class="in">
+      <span class="lock">Locked</span>
+      <div class="eb">Session 02</div><h3>Insurance Contract Essentials</h3>
+      <div class="d">Coming soon to the CPD Studio.</div></div></button>
+    <button class="tile locked" disabled><div class="hz"></div><div class="in">
+      <span class="lock">Locked</span>
+      <div class="eb">Session 03</div><h3>Underwriting, Claims &amp; Compliance</h3>
+      <div class="d">Coming soon to the CPD Studio.</div></div></button>
+  </div>`;
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+    const g=b.dataset.go;
+    if(g==="quizN"){startQuiz(false);go("quiz");}
+    else if(g==="quizB"){startQuiz(true);go("quiz");}
+    else if(g==="sorter"){startSorter();go("sorter");}
+    else go(g);
+  });
+  paintXP();
+}
+
+/* ================= FLASHCARDS ================= */
+function renderStudy(){
+  const c=CARDS[idx],done=S.mastered.includes(idx);
+  app.innerHTML=`
+  <div class="panel" id="card" style="cursor:pointer;min-height:320px">
+    ${!flipped?`
+      <div class="tag">${c.t}</div>
+      <div class="h2">${c.ti}</div>
+      <div class="bd"><p>${c.f}</p></div>
+      <p style="margin-top:18px;font:600 11px var(--mono);color:var(--ink2)">▸ TAP FOR FULL DETAIL</p>`:`
+      ${done?'<span class="stamp" style="animation:none">Mastered</span>':""}
+      <div class="tag">${c.t} · answer</div>
+      <div class="h2">${c.ti}</div>
+      <div class="bd"><ul>${c.a.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div class="note">${c.n}</div>`}
+  </div>
+  ${flipped?`<div class="knew">
+    <button class="btn b-bad" id="kbad">Need to review</button>
+    <button class="btn b-good" id="kgood">${done?"Mastered ✓":"I knew it"}</button></div>`:""}
+  <div class="nav">
+    <button class="btn ghost" id="prev">‹ Prev</button>
+    <button class="btn solid" id="next">Next ›</button>
+  </div>
+  <div class="progress"><i style="width:${(idx+1)/CARDS.length*100}%"></i></div>
+  <div class="meta"><span>CARD ${idx+1} / ${CARDS.length}</span><span>${S.mastered.length} MASTERED</span></div>`;
+  $("#card").onclick=()=>{flipped=!flipped;renderStudy();};
+  $("#prev").onclick=e=>{e.stopPropagation();idx=(idx-1+CARDS.length)%CARDS.length;flipped=false;renderStudy();};
+  $("#next").onclick=e=>{e.stopPropagation();idx=(idx+1)%CARDS.length;flipped=false;renderStudy();};
+  if(flipped){
+    $("#kgood").onclick=e=>{e.stopPropagation();
+      if(!S.mastered.includes(idx)){S.mastered.push(idx);addXP(10);stamp($("#card"),"Mastered");toast("+10 XP · "+S.mastered.length+"/15 mastered");}
+      save();idx=(idx+1)%CARDS.length;flipped=false;setTimeout(renderStudy,420);};
+    $("#kbad").onclick=e=>{e.stopPropagation();
+      S.mastered=S.mastered.filter(i=>i!==idx);save();toast("Flagged for review");
+      idx=(idx+1)%CARDS.length;flipped=false;renderStudy();};
+  }
+}
+
+/* ================= QUIZ / BLITZ ================= */
+function startQuiz(blitz){
+  qz={blitz,order:shuffle([...Array(CARDS.length).keys()]),pos:0,score:0,streak:0,answered:false,left:60,t:null};
+  if(blitz)qz.t=setInterval(()=>{qz.left--;const e=$("#btimer");if(e)e.textContent=qz.left+"s";if(qz.left<=0){clearInterval(qz.t);quizResult();}},1000);
+}
+function renderQuiz(){
+  if(!qz)return startQuiz(false),renderQuiz();
+  if(qz.pos>=qz.order.length)return quizResult();
+  const c=CARDS[qz.order[qz.pos]];qz.answered=false;
+  const opts=shuffle(c.o.map((txt,i)=>({txt,i})));
+  app.innerHTML=`
+  ${qz.blitz?`<div class="bigtimer" id="btimer">${qz.left}s</div>`:""}
+  <div class="panel" id="qpanel">
+    <div class="tag">${c.t} · Q${qz.pos+1} OF ${qz.order.length}</div>
+    <div class="h2">${c.ti}</div>
+    <div class="bd"><p>${c.q}</p></div>
+    <div class="opts">${opts.map((o,j)=>`<button class="opt" data-i="${o.i}"><span class="let">${"ABCD"[j]}</span><span>${o.txt}</span></button>`).join("")}</div>
+    <div class="explain" id="exp">${c.e}</div>
+  </div>
+  <div class="nav"><button class="btn solid hide" id="nextq">Next ›</button></div>
+  <div class="progress"><i style="width:${qz.pos/qz.order.length*100}%"></i></div>
+  <div class="meta"><span>SCORE ${qz.score}</span><span>STREAK ${qz.streak} 🔥</span></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(qz.answered)return;qz.answered=true;
+    const i=+b.dataset.i;
+    document.querySelectorAll(".opt").forEach(x=>{x.onclick=null;if(+x.dataset.i===c.c)x.classList.add("right");});
+    if(i!==c.c)b.classList.add("wrong");
+    $("#exp").style.display="block";
+    if(i===c.c){qz.score++;qz.streak++;addXP(10);
+      if(qz.streak>S.best){S.best=qz.streak;save();}
+      stamp($("#qpanel"),qz.streak>=3?qz.streak+" STREAK":"Correct");
+      if(qz.streak>=3)toast(qz.streak+" in a row! 🔥 +10 XP");}
+    else{qz.streak=0;stamp($("#qpanel"),"Noted","red");}
+    if(qz.blitz){setTimeout(()=>{qz.pos++;if(qz.left>0)renderQuiz();},850);}
+    else $("#nextq").classList.remove("hide");
+  });
+  const nq=$("#nextq");if(nq)nq.onclick=()=>{qz.pos++;renderQuiz();};
+}
+function quizResult(){
+  if(qz.t)clearInterval(qz.t);
+  const total=qz.blitz?qz.pos:qz.order.length, pct=total?Math.round(qz.score/total*100):0;
+  const badges=[];
+  if(qz.score===qz.order.length)badges.push(["Perfect Round","g"]);
+  if(S.best>=5)badges.push(["Streak Master ×"+S.best,"o"]);
+  if(qz.blitz)badges.push(["Blitz Survivor",""]);
+  if(S.mastered.length>=15)badges.push(["Full Syllabus","g"]);
+  const msg=pct>=80?"Outstanding — you are underwriting-ready.":pct>=50?"Solid grasp — revisit the flagged topics.":"Keep going — flip through the flashcards and retry.";
+  app.innerHTML=`<div class="panel result">
+    <div class="tag">${qz.blitz?"BLITZ COMPLETE":"QUIZ COMPLETE"}</div>
+    <div class="big">${qz.score}<small>/${qz.blitz?total:qz.order.length}</small></div>
+    <div class="msg">${pct}% correct · best streak ${S.best}<br>${msg}</div>
+    <div>${badges.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join("")||'<span class="badge">No badges yet</span>'}</div>
+    <div class="nav" style="margin-top:20px">
+      <button class="btn ghost" id="rhome">Menu</button>
+      <button class="btn solid" id="ragain">Play again</button>
+    </div></div>`;
+  $("#ragain").onclick=()=>{startQuiz(qz.blitz);renderQuiz();};
+  $("#rhome").onclick=()=>go("home");
+}
+
+/* ================= RISK SORTER ================= */
+function startSorter(){
+  const p=SORT_PAIRS[Math.floor(Math.random()*SORT_PAIRS.length)];
+  sr={p,deck:shuffle([...p.items]),pos:0,score:0,combo:0,left:45,t:null,lock:false,done:false};
+  sr.t=setInterval(()=>{sr.left--;const e=$("#stimer");if(e)e.textContent=sr.left+"s";if(sr.left<=0){clearInterval(sr.t);sr.done=true;renderSorter();}},1000);
+}
+function renderSorter(){
+  if(!sr)startSorter();
+  if(sr.done)return sorterResult();
+  if(sr.pos>=sr.deck.length){sr.deck=shuffle([...sr.p.items]);sr.pos=0;}
+  const it=sr.deck[sr.pos];
+  app.innerHTML=`
+  <div class="bigtimer" id="stimer">${sr.left}s</div>
+  <div class="panel sccard" id="spanel">
+    <div class="cq">${sr.p.name} · ${esc(sr.p.hint)}</div>
+    <div class="sc">${it[0]}</div>
+  </div>
+  <div class="sorbtns">
+    <button class="btn L" data-s="L">◀ ${sr.p.L}</button>
+    <button class="btn R" data-s="R">${sr.p.R} ▶</button>
+  </div>
+  <div class="combo">${sr.combo>=2?"COMBO ×"+sr.combo+" 🔥":""}</div>
+  <div class="meta" style="margin-top:6px"><span>SCORE ${sr.score}</span><span>BEST ${S.sorterBest}</span></div>`;
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+    if(sr.lock||sr.done)return;sr.lock=true;
+    const ok=b.dataset.s===it[1],pan=$("#spanel");
+    if(ok){sr.combo++;sr.score+=10*Math.min(sr.combo,5);addXP(2);pan.classList.add("flash-g");}
+    else{sr.combo=0;pan.classList.add("flash-r","shake");}
+    setTimeout(()=>{sr.lock=false;sr.pos++;if(!sr.done)renderSorter();},280);
+  });
+}
+function sorterResult(){
+  const nb=sr.score>S.sorterBest;
+  if(nb){S.sorterBest=sr.score;save();}
+  app.innerHTML=`<div class="panel result">
+    <div class="tag">RISK SORTER · ${sr.p.name.toUpperCase()}</div>
+    <div class="big">${sr.score}</div>
+    <div class="msg">${nb?"New personal best! 🏆":"Best so far: "+S.sorterBest}<br>Combos multiply your points — keep the streak alive.</div>
+    <div class="nav" style="margin-top:14px">
+      <button class="btn ghost" id="shome">Menu</button>
+      <button class="btn solid orange" id="sagain">Sort again</button>
+    </div></div>`;
+  $("#sagain").onclick=()=>{startSorter();renderSorter();};
+  $("#shome").onclick=()=>go("home");
+}
+
+/* ================= CPD STUDIO ================= */
+const FLOW=[];SEGS.forEach((s,si)=>s.slides.forEach(sl=>FLOW.push(Object.assign({seg:si},sl))));
+const TARGET=50*60;
+
+function newCPD(){return{phase:"intro",fi:0,elapsed:0,paused:false,t:null,done:{},aOrder:[],aPos:0,aScore:0,aAnswered:false,xpGiven:false,showCert:false};}
+function cpdTick(){
+  if(!cpd||cpd.paused||cpd.phase==="intro"||cpd.phase==="done")return;
+  cpd.elapsed++;
+  const tv=$("#tmins");if(tv)tv.textContent=fmtM(cpd.elapsed);
+  const ring=$("#ringfg");if(ring){const C=2*Math.PI*26;ring.style.strokeDashoffset=C*(1-Math.min(cpd.elapsed/TARGET,1));}
+}
+function fmtM(s){const m=Math.floor(s/60),ss=s%60;return m+":"+String(ss).padStart(2,"0");}
+function startTimer(){if(cpd.t)clearInterval(cpd.t);cpd.t=setInterval(cpdTick,1000);}
+
+function renderCPD(){
+  if(!cpd)cpd=newCPD();
+  if(cpd.phase==="intro")return cpdIntro();
+  if(!cpd.t)startTimer();
+  if(cpd.phase==="run")return cpdSlide();
+  if(cpd.phase==="assess")return cpdAssess();
+  return cpdDone();
+}
+function cpdIntro(){
+  app.innerHTML=`
+  <div class="panel"><div class="hz" style="margin:-24px -22px 18px"></div>
+    <div class="tag">CPD STUDIO · SESSION 01 · STRUCTURED CPD</div>
+    <div class="h2">Foundation in Insurance:<br>Risk &amp; Insurance Fundamentals</div>
+    <div class="bd"><p>A guided <b>50-minute</b> session: six short segments with interactive checks, then a 10-question assessment. The timer starts when you do.</p>
+    <ul class="obj">
+      <li>Define risk, chance and insurable uncertainty</li>
+      <li>Classify risks on the three axes and apply frequency × severity</li>
+      <li>State the six elements of an insurable risk</li>
+      <li>Explain loss control, cost of loss, risk management and how insurance works</li>
+    </ul></div>
+    <div class="chips">${SEGS.map((s,i)=>`<span class="chip">0${i+1} · ${s.title} · ${s.mins} min</span>`).join("")}<span class="chip" style="border-color:var(--orange);color:var(--orange)">Assessment · 10 min</span></div>
+    <input class="namein" id="cpdname" placeholder="Your full name (for the certificate)" value="${esc(S.name||"")}" maxlength="60">
+    <div class="nav" style="margin-top:14px">
+      <button class="btn solid orange" id="startcpd" style="flex:1">▶ Start 50-minute session</button>
+    </div>
+  </div>`;
+  $("#startcpd").onclick=()=>{
+    S.name=$("#cpdname").value.trim();save();
+    cpd.phase="run";startTimer();toast("Session started — timer running");renderCPD();
+  };
+}
+function cpdChrome(){
+  const cur=FLOW[Math.min(cpd.fi,FLOW.length-1)];
+  const curSeg=cpd.phase==="assess"?SEGS.length:cur.seg;
+  const segDone=si=>FLOW.every((f,k)=>f.seg!==si||k<cpd.fi);
+  const C=2*Math.PI*26,off=C*(1-Math.min(cpd.elapsed/TARGET,1));
+  return `<div class="cpdhead no-print">
+    <div class="ring"><svg width="62" height="62"><circle cx="31" cy="31" r="26" fill="none" stroke="var(--line)" stroke-width="6"/>
+      <circle id="ringfg" cx="31" cy="31" r="26" fill="none" stroke="var(--orange)" stroke-width="6" stroke-linecap="round"
+        stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg>
+      <div class="tv"><b id="tmins">${fmtM(cpd.elapsed)}</b><s>OF 50:00</s></div></div>
+    <div class="segchips">${SEGS.map((s,i)=>`<span class="segchip ${i===curSeg?"on":segDone(i)&&cpd.phase!=="intro"?"done":""}">0${i+1}</span>`).join("")}
+      <span class="segchip ${cpd.phase==="assess"?"on":cpd.phase==="done"?"done":""}">EXAM</span></div>
+    <button class="pausebtn" id="pz">${cpd.paused?"▶ Resume":"❚❚ Pause"}</button>
+  </div>`;
+}
+function wireChrome(){const p=$("#pz");if(p)p.onclick=()=>{cpd.paused=!cpd.paused;toast(cpd.paused?"Timer paused":"Timer running");render();};}
+
+function cpdSlide(){
+  if(cpd.fi>=FLOW.length){cpd.phase="assess";cpd.aOrder=shuffle([...Array(CARDS.length).keys()]).slice(0,10);cpd.aPos=0;cpd.aScore=0;return renderCPD();}
+  const sl=FLOW[cpd.fi],seg=SEGS[sl.seg],key="s"+cpd.fi;
+  const need=(sl.k==="q"||sl.k==="sort"||sl.k==="matrix"||sl.k==="tri")&&!cpd.done[key];
+  let inner="";
+  if(sl.k==="t"){
+    inner=`<div class="tag">SEGMENT 0${sl.seg+1} OF ${SEGS.length} · ~${seg.mins} MIN</div>
+      <div class="h2" style="font-size:30px">${sl.h}</div><div class="bd"><p>${sl.sub}</p></div>`;
+  }else if(sl.k==="c"){
+    inner=`<div class="tag">0${sl.seg+1} · ${sl.tag}</div><div class="h2">${sl.h}</div>
+      <div class="bd">${sl.body}</div>${sl.note?`<div class="note">${sl.note}</div>`:""}`;
+  }else if(sl.k==="q"){
+    const c=CARDS[sl.i],opts=shuffle(c.o.map((txt,i)=>({txt,i})));
+    inner=`<div class="tag">0${sl.seg+1} · KNOWLEDGE CHECK</div><div class="h2">${c.ti}</div>
+      <div class="bd"><p>${c.q}</p></div>
+      <div class="opts">${opts.map((o,j)=>`<button class="opt" data-i="${o.i}" ${cpd.done[key]?"disabled":""}><span class="let">${"ABCD"[j]}</span><span>${o.txt}</span></button>`).join("")}</div>
+      <div class="explain" id="exp" ${cpd.done[key]?'style="display:block"':""}>${c.e}</div>`;
+  }else if(sl.k==="sort"){
+    inner=`<div class="tag">0${sl.seg+1} · QUICK SORT</div><div class="h2">Sort it: ${SORT_PAIRS[sl.pair].name}</div>
+      <div class="bd"><p>${SORT_PAIRS[sl.pair].hint}. Get ${sl.n} right to continue.</p></div><div id="msort"></div>`;
+  }else if(sl.k==="matrix"){
+    inner=`<div class="tag">0${sl.seg+1} · INTERACTIVE</div><div class="h2">Frequency × Severity</div>
+      <div class="bd"><p>Tap the <b>classic insurable</b> quadrant.</p></div>
+      <div class="mx" id="mx">
+        <button class="mq" data-m="0"><h5>HFHS</h5><p>High freq · High sev — disaster zone</p></button>
+        <button class="mq" data-m="1"><h5>HFLS</h5><p>High freq · Low sev — budget for it</p></button>
+        <button class="mq" data-m="2"><h5>LFHS</h5><p>Low freq · High sev — rare but costly</p></button>
+        <button class="mq" data-m="3"><h5>LFLS</h5><p>Low freq · Low sev — retain it</p></button>
+      </div>
+      <div class="axes"><span>← FREQUENCY →</span><span>← SEVERITY →</span></div>
+      <div class="explain" id="exp">LFHS — rare but costly losses suit transfer to an insurer. HFHS is generally uninsurable; HFLS and LFLS are better retained or budgeted.</div>`;
+  }else if(sl.k==="tri"){
+    inner=`<div class="tag">0${sl.seg+1} · INTERACTIVE</div><div class="h2">The Heinrich Triangle</div>
+      <div class="bd"><p>Tap each layer of the triangle to reveal it.</p></div>
+      <svg class="tri" viewBox="0 0 330 250">
+        <g class="tlayer top" data-l="0"><polygon points="165,8 205,78 125,78"/><text x="165" y="56">?</text></g>
+        <g class="tlayer mid" data-l="1"><polygon points="119,88 211,88 251,158 79,158"/><text x="165" y="130">?</text></g>
+        <g class="tlayer base" data-l="2"><polygon points="73,168 257,168 297,238 33,238"/><text x="165" y="210">?</text></g>
+      </svg>
+      <div class="explain" id="exp">For every <b>1 major accident</b> there were around <b>300 non-injury incidents</b>. Near-misses are early warnings — acting on them is the basis of proactive loss control.</div>`;
+  }
+  app.innerHTML=cpdChrome()+`
+  <div class="panel" id="cpanel">${inner}</div>
+  <div class="nav">
+    <button class="btn ghost" id="cprev" ${cpd.fi===0?"disabled":""}>‹ Back</button>
+    <button class="btn solid blue" id="cnext" ${need?"disabled":""}>${cpd.fi===FLOW.length-1?"Start assessment ▶":"Next ›"}</button>
+  </div>
+  <div class="progress"><i style="width:${(cpd.fi+1)/(FLOW.length+1)*100}%"></i></div>
+  <div class="meta"><span>SLIDE ${cpd.fi+1} / ${FLOW.length}</span><span>SEGMENT 0${sl.seg+1} · ${seg.title.toUpperCase()}</span></div>`;
+  wireChrome();
+  $("#cprev").onclick=()=>{cpd.fi=Math.max(0,cpd.fi-1);renderCPD();};
+  $("#cnext").onclick=()=>{cpd.fi++;renderCPD();};
+
+  if(sl.k==="q"&&!cpd.done[key]){
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const c=CARDS[sl.i],i=+b.dataset.i;
+      document.querySelectorAll(".opt").forEach(x=>{x.onclick=null;x.disabled=true;if(+x.dataset.i===c.c)x.classList.add("right");});
+      if(i!==c.c)b.classList.add("wrong");
+      $("#exp").style.display="block";
+      if(i===c.c){addXP(15);stamp($("#cpanel"),"Correct");toast("+15 XP");}
+      else stamp($("#cpanel"),"Noted","red");
+      cpd.done[key]=true;$("#cnext").disabled=false;
+    });
+  }
+  if(sl.k==="sort"&&!cpd.done[key]){
+    const p=SORT_PAIRS[sl.pair];let deck=shuffle([...p.items]).slice(0,8),pos=0,got=0;
+    const draw=()=>{
+      if(got>=sl.n){cpd.done[key]=true;$("#cnext").disabled=false;
+        $("#msort").innerHTML=`<div class="note" style="margin-top:14px">Nice sorting — ${sl.n}/${sl.n}. Carry on.</div>`;
+        stamp($("#cpanel"),"Sorted");addXP(10);return;}
+      if(pos>=deck.length){deck=shuffle([...p.items]);pos=0;}
+      const it=deck[pos];
+      $("#msort").innerHTML=`<div class="panel sccard" style="box-shadow:none;border-style:dashed;margin:12px 0 0" id="mspan">
+          <div class="sc" style="font-size:22px">${it[0]}</div></div>
+        <div class="sorbtns"><button class="btn L" data-s="L">◀ ${p.L}</button><button class="btn R" data-s="R">${p.R} ▶</button></div>
+        <div class="combo">${got} / ${sl.n} CORRECT</div>`;
+      document.querySelectorAll("#msort [data-s]").forEach(b=>b.onclick=()=>{
+        const ok=b.dataset.s===it[1],pan=$("#mspan");
+        if(ok){got++;pan.classList.add("flash-g");}else pan.classList.add("flash-r","shake");
+        setTimeout(()=>{pos++;draw();},260);
+      });
+    };
+    draw();
+  }
+  if(sl.k==="matrix"&&!cpd.done[key]){
+    document.querySelectorAll(".mq").forEach(b=>b.onclick=()=>{
+      if(+b.dataset.m===2){
+        document.querySelectorAll(".mq").forEach(x=>x.onclick=null);
+        b.classList.add("ok");$("#exp").style.display="block";
+        stamp($("#cpanel"),"Insure ✓");addXP(15);
+        cpd.done[key]=true;$("#cnext").disabled=false;
+      }else{b.classList.add("no","shake");setTimeout(()=>b.classList.remove("no","shake"),450);}
+    });
+  }
+  if(sl.k==="tri"&&!cpd.done[key]){
+    const lbl=["1 MAJOR","MINOR INJURIES","≈300 NEAR-MISSES"];let rev=0;
+    document.querySelectorAll(".tlayer").forEach(g=>g.onclick=()=>{
+      if(g.classList.contains("rev"))return;
+      g.classList.add("rev");g.querySelector("text").textContent=lbl[+g.dataset.l];rev++;
+      if(rev===3){$("#exp").style.display="block";stamp($("#cpanel"),"Revealed");addXP(15);
+        cpd.done[key]=true;$("#cnext").disabled=false;}
+    });
+  }
+}
+
+function cpdAssess(){
+  if(cpd.aPos>=cpd.aOrder.length){cpd.phase="done";if(cpd.t){clearInterval(cpd.t);cpd.t=null;}
+    if(!cpd.xpGiven){cpd.xpGiven=true;addXP(150+cpd.aScore*20);}
+    S.cpdDone=true;S.cpdScore=Math.max(S.cpdScore,cpd.aScore);save();return renderCPD();}
+  const c=CARDS[cpd.aOrder[cpd.aPos]];cpd.aAnswered=false;
+  const opts=shuffle(c.o.map((txt,i)=>({txt,i})));
+  app.innerHTML=cpdChrome()+`
+  <div class="panel" id="apanel">
+    <div class="tag" style="color:var(--orange)">FINAL ASSESSMENT · Q${cpd.aPos+1} OF ${cpd.aOrder.length}</div>
+    <div class="h2">${c.ti}</div>
+    <div class="bd"><p>${c.q}</p></div>
+    <div class="opts">${opts.map((o,j)=>`<button class="opt" data-i="${o.i}"><span class="let">${"ABCD"[j]}</span><span>${o.txt}</span></button>`).join("")}</div>
+    <div class="explain" id="exp">${c.e}</div>
+  </div>
+  <div class="nav"><button class="btn solid orange hide" id="anext">${cpd.aPos===cpd.aOrder.length-1?"Finish ▶":"Next ›"}</button></div>
+  <div class="progress"><i style="width:${cpd.aPos/cpd.aOrder.length*100}%"></i></div>
+  <div class="meta"><span>SCORE ${cpd.aScore}</span><span>PASS MARK 7/10</span></div>`;
+  wireChrome();
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(cpd.aAnswered)return;cpd.aAnswered=true;
+    const i=+b.dataset.i;
+    document.querySelectorAll(".opt").forEach(x=>{x.onclick=null;if(+x.dataset.i===c.c)x.classList.add("right");});
+    if(i!==c.c)b.classList.add("wrong");else{cpd.aScore++;stamp($("#apanel"),"Correct");}
+    $("#exp").style.display="block";$("#anext").classList.remove("hide");
+  });
+  $("#anext").onclick=()=>{cpd.aPos++;renderCPD();};
+}
+
+function cpdDone(){
+  if(cpd.showCert)return cpdCert();
+  const pass=cpd.aScore>=7,mins=Math.max(1,Math.round(cpd.elapsed/60));
+  app.innerHTML=`<div class="panel result">
+    <div class="hz" style="margin:-28px -22px 20px"></div>
+    <div class="tag">SESSION 01 COMPLETE</div>
+    <div class="big">${cpd.aScore}<small>/10</small></div>
+    <div class="msg">${pass?"Pass — well done. Your structured CPD session is complete.":"Below the 7/10 pass mark — retake the assessment to secure your certificate."}<br>
+      Time on session: <b>${mins} min</b> · XP earned: <b>+${150+cpd.aScore*20}</b></div>
+    <div>
+      ${pass?'<span class="badge g">CPD PASS</span>':""}
+      <span class="badge">${mins>=50?"Full 50-min session":"Session time "+mins+" min"}</span>
+      ${cpd.aScore===10?'<span class="badge o">Perfect Assessment</span>':""}
+    </div>
+    <div class="nav" style="margin-top:20px">
+      ${pass?'<button class="btn solid blue" id="vcert">View certificate</button>':'<button class="btn solid orange" id="retake">Retake assessment</button>'}
+      <button class="btn ghost" id="chome">Menu</button>
+    </div></div>`;
+  const v=$("#vcert");if(v)v.onclick=()=>{cpd.showCert=true;renderCPD();};
+  const r=$("#retake");if(r)r.onclick=()=>{cpd.phase="assess";cpd.aOrder=shuffle([...Array(CARDS.length).keys()]).slice(0,10);cpd.aPos=0;cpd.aScore=0;startTimer();renderCPD();};
+  $("#chome").onclick=()=>go("home");
+}
+function cpdCert(){
+  const mins=Math.max(1,Math.round(cpd.elapsed/60));
+  const d=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+  const ref="RL-"+String(Date.now()).slice(-6);
+  const nm=S.name||"________________________";
+  app.innerHTML=`
+  <div class="cert">
+    <div class="hz"></div>
+    <div class="cin">
+      <div class="cstamp">CPD<br>VERIFIED</div>
+      <div class="ck">The Risk Lab · CPD Studio</div>
+      <h2>Certificate of Completion</h2>
+      <div class="ck" style="letter-spacing:.2em">This certifies that</div>
+      <div class="who">${esc(nm)}</div>
+      <p class="crs">has completed the structured CPD session<br><b>Foundation in Insurance: Risk &amp; Insurance Fundamentals</b><br>comprising six guided learning segments, interactive knowledge checks and a final assessment.</p>
+      <div class="crow">
+        <div class="ci"><b>${mins} min</b><span>Session time</span></div>
+        <div class="ci"><b>${cpd.aScore}/10</b><span>Assessment</span></div>
+        <div class="ci"><b>${d}</b><span>Date</span></div>
+        <div class="ci"><b>${ref}</b><span>Reference</span></div>
+      </div>
+      <div class="sig"><b>Dr Andre Farrugia</b>Course author &amp; CPD provider</div>
+    </div>
+    <div class="hz" style="border-radius:3px 3px 0 0"></div>
+  </div>
+  <div class="nav no-print">
+    <button class="btn ghost" id="cback">‹ Summary</button>
+    <button class="btn solid" id="cprint">🖨 Print / save PDF</button>
+  </div>
+  ${!S.name?'<p class="no-print" style="font:500 11px var(--mono);color:var(--ink2);margin-top:10px;text-align:center">Tip: add your name on the session intro screen to personalise the certificate.</p>':""}`;
+  $("#cback").onclick=()=>{cpd.showCert=false;renderCPD();};
+  $("#cprint").onclick=()=>window.print();
+}
+
+/* ================= INIT ================= */
+paintXP();
+go("home");
+
+/* PWA Service Worker Registration */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+    console.log('Service Worker registered',reg.scope);
+  }).catch(err=>console.log('SW registration failed',err));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "name": "The Risk Lab — Revision & CPD Studio",
+  "short_name": "Risk Lab",
+  "description": "Insurance fundamentals: revision flashcards, quiz, arcade games and 50-minute CPD session with certificate",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4F2EB",
+  "theme_color": "#2451E6",
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTQwIiBoZWlnaHQ9IjcyMCIgdmlld0JveD0iMCAwIDU0MCA3MjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1NDAiIGhlaWdodD0iNzIwIiBmaWxsPSIjRjRGMkVCIi8+CjxyZWN0IHdpZHRoPSI1NDAiIGhlaWdodD0iODUiIGZpbGw9IiMyNDUxRTYiLz4KPHN2ZyB4PSI0MCIgeT0iMjAiIHdpZHRoPSI0NjAiIGhlaWdodD0iNDUiIHZpZXdCb3g9IjAgMCA0NjAgNDUiPjx0ZXh0IGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iI2ZmZiIgeD0iMCIgeT0iMzQiPkFjaGlldmUgQ1BEPC90ZXh0Pjwvc3ZnPgo8cmVjdCB4PSI0MCIgeT0iMTIwIiB3aWR0aD0iNDYwIiBoZWlnaHQ9IjEzMCIgcng9IjEyIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNEQ0Q2QzciIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI2MCIgeT0iMTUwIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiMxNTIzM0IiPkZsYXNoY2FyZHM8L3RleHQ+Cjwvc3ZnPgo=",
+      "sizes": "540x720",
+      "form_factor": "narrow",
+      "type": "image/svg+xml"
+    }
+  ],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBmaWxsPSIjMjQ1MUU2IiByeD0iNDUiLz4KPHN2ZyB4PSIyNCIgeT0iMjQiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTQ0IDE0NCI+Cjx0ZXh0IGZvbnQtc2l6ZT0iODgiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iI2ZmZiIgeD0iMjAiIHk9IjEwNCI+UkwvdGV4dD4KPC9zdmc+Cjwvc3ZnPgo=",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMjQ1MUU2IiByeD0iMTIwIi8+CjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iOTAiIGZpbGw9IiNGRjdBMUEiIG9wYWNpdHk9IjAuMiIvPgo8c3ZnIHg9IjE2MCIgeT0iMTYwIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiPjx0ZXh0IGZvbnQtc2l6ZT0iMTQwIiBmb250LXdlaWdodD0iODAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiNmZmYiIHg9IjIwIiB5PSIxNjAiPlJMPC90ZXh0Pjwvc3ZnPgo8L3N2Zz4K",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start revision",
+      "short_name": "Revise",
+      "description": "Open flashcards for quick study",
+      "url": "./index.html?mode=study",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIGZpbGw9IiMyNDUxRTYiIHJ4PSIyMiIvPjx0ZXh0IGZvbnQtc2l6ZT0iNjAiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iI2ZmZiIgeD0iMTAiIHk9IjcwIj5GQzwvdGV4dD48L3N2Zz4K",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "CPD Session 01",
+      "short_name": "CPD",
+      "description": "50-minute structured CPD session with certificate",
+      "url": "./index.html?mode=cpd",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIGZpbGw9IiNGRjdBMUEiIHJ4PSIyMiIvPjx0ZXh0IGZvbnQtc2l6ZT0iNjAiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iI2ZmZiIgeD0iOCIgeT0iNzAiPkNQRDwvdGV4dD48L3N2Zz4K",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
